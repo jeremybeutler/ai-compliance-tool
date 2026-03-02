@@ -1,5 +1,9 @@
-export type Review = {
-    id: string;
-    requirement_id: string;
-    status: "PASS" | "FAIL";
-};
+export type ReviewStatus = 'PASS' | 'FAIL'
+
+export interface Review {
+  id: string
+  requirement_id: string
+  status: ReviewStatus
+  rationale?: string
+  reviewed_at?: string
+}
