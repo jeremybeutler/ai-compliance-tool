@@ -76,7 +76,7 @@ export default function ComplianceReview() {
 
   async function handleSubmitReview(
     requirementId: string,
-    status: "PASS" | "PARTIAL",
+    status: "PASS" | "FAIL",
     rationale?: string
   ) {
     try {

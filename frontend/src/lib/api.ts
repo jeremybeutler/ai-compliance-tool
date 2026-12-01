@@ -1,25 +1,27 @@
+const API_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+
 export interface CreateReviewPayload {
   requirement_id: string;
-  status: string; // "PASS" | "FAIL"
+  status: "PASS" | "FAIL";
   rationale?: string;
 }
 
 export interface ReviewResponse {
   id: string;
   requirement_id: string;
-  status: string; // "PASS" | "FAIL"
+  status: "PASS" | "FAIL";
   rationale?: string;
   reviewed_at: string;
 }
 
 export async function getRequirements() {
-  const res = await fetch("http://127.0.0.1:8000/requirements/");
+  const res = await fetch(`${API_URL}/requirements/`);
   if (!res.ok) throw new Error("Failed to fetch requirements");
   return res.json();
 }
 
 export async function getReviews() {
-  const res = await fetch("http://127.0.0.1:8000/reviews/");
+  const res = await fetch(`${API_URL}/reviews/`);
   if (!res.ok) throw new Error("Failed to fetch reviews");
   return res.json();
 }
@@ -27,7 +29,7 @@ export async function getReviews() {
 export async function createReview(payload: CreateReviewPayload): Promise<ReviewResponse> {
   try {
     const { requirement_id, status, rationale } = payload;
-    const res = await fetch("http://127.0.0.1:8000/reviews/", {
+    const res = await fetch(`${API_URL}/reviews/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

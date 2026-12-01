@@ -67,11 +67,14 @@ python scripts/seed_nist_800_171.py
 uvicorn app.main:app --reload            # API on :8000
 
 cd ../frontend
-npm install && npm run dev               # UI on :5173
+npm install && npm run dev               # UI on :5173 (set VITE_API_URL to point at another API)
 ```
 
 To run the AI mapping job, set `OPENAI_API_KEY` and run `scripts/batch_map_requirements.py`,
 then `scripts/check_download_batch.py <batch-id>` to collect the results.
+
+A sample of the pipeline's output (110 control-to-endpoint mappings for NIST SP 800-171)
+is in [backend/scripts/data/sample_azure_gov_mappings.jsonl](backend/scripts/data/sample_azure_gov_mappings.jsonl).
 
 ## Roadmap
 

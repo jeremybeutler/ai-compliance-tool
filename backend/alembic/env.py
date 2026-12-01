@@ -5,6 +5,7 @@ from sqlalchemy import pool
 
 from alembic import context
 
+import os
 import sys
 from pathlib import Path
 
@@ -19,6 +20,12 @@ from app.models.base import Base
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL environment variable is not set.")
+# configparser treats % as interpolation, so escape it.
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

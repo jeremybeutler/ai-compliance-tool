@@ -28,7 +28,6 @@ export default function RequirementCard({ requirement, onSubmitReview }: Props) 
   const { framework, control_id, title, description } = requirement;
   const [rationale, setRationale] = useState("");
   const [flipped, setFlipped] = useState(false);
-  const [result, setResult] = useState<"pass" | "fail" | null>(null);
   const [loading, setLoading] = useState(false);
   const handleReview = async (status: "PASS" | "FAIL") => {
     if (loading) return;
@@ -37,8 +36,6 @@ export default function RequirementCard({ requirement, onSubmitReview }: Props) 
       setLoading(true);
   
       await onSubmitReview(requirement.id, status, rationale);
-  
-      setResult(status === "PASS" ? "pass" : "fail");
     } catch (err) {
       console.error("Review failed:", err);
     } finally {
